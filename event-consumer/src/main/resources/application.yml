@@ -1,0 +1,45 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: event-consumer
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/outbox
+    username: outbox
+    password: outbox
+  flyway:
+    enabled: true
+    table: flyway_schema_history_event_consumer
+    baseline-on-migrate: true
+    baseline-version: "0"
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: event-consumer
+      auto-offset-reset: earliest
+      enable-auto-commit: "false"
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.trusted.packages: "dev.vgrente.outbox.shared"
+        spring.json.value.default.type: "dev.vgrente.outbox.shared.OrderEvent"
+    listener:
+      ack-mode: MANUAL_IMMEDIATE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+
+logging:
+  level:
+    dev.vgrente.outbox: DEBUG

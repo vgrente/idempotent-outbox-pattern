@@ -1,0 +1,50 @@
+[versions]
+kotlin = "2.4.0"
+springBoot = "4.1.0"
+arconia = "0.28.0"
+springDependencyManagement = "1.1.7"
+jackson = "3.2.0"
+
+
+[libraries]
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
+
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-starter-jdbc = { module = "org.springframework.boot:spring-boot-starter-jdbc" }
+spring-boot-starter-json = { module = "org.springframework.boot:spring-boot-starter-json" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-testcontainers" }
+spring-boot-kafka = { module = "org.springframework.boot:spring-boot-kafka" }
+spring-kafka = { module = "org.springframework.kafka:spring-kafka" }
+spring-kafka-test = { module = "org.springframework.kafka:spring-kafka-test" }
+micrometer-registry-otlp = { module = "io.micrometer:micrometer-registry-otlp" }
+
+# JACKSON
+jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
+jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }
+jackson-annotations = { module = "tools.jackson.module:jackson-annotations", version.ref = "jackson" }
+
+# FLYWAY
+flyway-core = { module = "org.flywaydb:flyway-core" }
+flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql" }
+spring-boot-flyway = { module = "org.springframework.boot:spring-boot-flyway" }
+
+# POSTGRES
+postgresql = { module = "org.postgresql:postgresql" }
+
+# ARCONIA
+arconia-postgresql = { module = "io.arconia:arconia-dev-services-postgresql", version.ref = "arconia" }
+arconia-kafka = { module = "io.arconia:arconia-dev-services-kafka", version.ref = "arconia" }
+arconia-lgtm = { module = "io.arconia:arconia-dev-services-lgtm", version.ref = "arconia" }
+
+# TESTG
+mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version = "5.4.0" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
+testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagement" }
